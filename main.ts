@@ -106,6 +106,11 @@ function solve(buf: Buffer): Buffer {
     n++;
   }
 
+  // Graded input ends every line with LF (and that LF starts no further
+  // line), but a final unterminated line still gets its answer; empty
+  // input has no lines at all.
+  if (buf.length > 0 && buf[buf.length - 1] !== 10) finishLine();
+
   return out.subarray(0, o);
 }
 
